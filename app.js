@@ -351,7 +351,7 @@ function leaderboard() {
 function soloCard(id, c) {
   const mg = canManageContest(c); const parts = c.parts || []; const sc = c.scores || {}; const done = c.winner === 'S';
   const ranked = [...parts].sort((a, b) => (Number(sc[b]) || 0) - (Number(sc[a]) || 0));
-  return `<div class="card"><div class="row"><h3 class="grow">🕵️ ${esc(c.title || 'خمّن الشخصية')}</h3><span class="chip n">فردية</span><span class="chip">${esc(fS.format(D(c.date)))}</span>${mg ? `<button class="btn s" data-act="editSolo" data-id="${esc(id)}" aria-label="تعديل">${ic('edit')}</button><button class="btn s d" data-act="delContest" data-id="${esc(id)}" aria-label="حذف">${ic('trash')}</button>` : ''}</div>
+  return `<div class="card"><div class="row"><h3 class="grow">🙋 ${esc(c.title || 'خمّن الشخصية')}</h3><span class="chip n">فردية</span><span class="chip">${esc(fS.format(D(c.date)))}</span>${mg ? `<button class="btn s" data-act="editSolo" data-id="${esc(id)}" aria-label="تعديل">${ic('edit')}</button><button class="btn s d" data-act="delContest" data-id="${esc(id)}" aria-label="حذف">${ic('trash')}</button>` : ''}</div>
   <div class="mute" style="margin-top:4px">يقدّمها: <b style="color:var(--ink)">${esc(mname(c.host))}</b> · كل تخمين صحيح بنقطة</div>
   ${done ? `<div class="win" style="margin:10px 0">🏆 الفائز: ${esc((c.winners || []).map(mname).join('، ') || '—')} — ${POINTS} نقطة</div>` : ''}
   ${mg && !done ? `<div style="margin-top:8px">${parts.map(p => `<div class="row" style="margin-bottom:6px"><span class="grow">${esc(mname(p))}</span><button type="button" class="btn s" data-act="soloStep" data-id="${esc(id)}" data-m="${esc(p)}" data-n="-1" aria-label="ناقص نقطة">−</button><b style="min-width:34px;text-align:center;font-size:19px">${Number(sc[p]) || 0}</b><button type="button" class="btn s g" data-act="soloStep" data-id="${esc(id)}" data-m="${esc(p)}" data-n="1" aria-label="زائد نقطة">+</button></div>`).join('')}<button type="button" class="btn p" style="width:100%;margin-top:8px" data-act="soloWin" data-id="${esc(id)}">🏆 إعلان الفائز</button></div>` : `<div class="list" style="margin-top:8px">${ranked.map((p, i) => `<div><b style="width:22px;color:var(--gold2)">${i + 1}</b><span class="grow">${esc(mname(p))}</span><b>${Number(sc[p]) || 0}</b></div>`).join('')}</div>`}
@@ -361,7 +361,7 @@ function contestCard(id, c) {
   if (c.kind === 'solo') return soloCard(id, c);
   const mg = canManageContest(c); const won = c.winner;
   const team = (t, ids) => `<div class="team ${won === t ? 'won' : ''}"><div class="row"><b class="grow">${teamName(t)}</b>${won === t ? `<span class="chip me">🏆 +${POINTS}</span>` : ''}</div><div class="row" style="gap:6px;margin-top:8px">${(ids || []).map(x => `<span class="chip n">${esc(mname(x))}</span>`).join('') || '<span class="mute">—</span>'}</div></div>`;
-  return `<div class="card"><div class="row"><h3 class="grow">🧩 مسابقة ألغاز</h3><span class="chip">${esc(fS.format(D(c.date)))}</span>${mg ? `<button class="btn s" data-act="editContest" data-id="${esc(id)}" aria-label="تعديل">${ic('edit')}</button><button class="btn s d" data-act="delContest" data-id="${esc(id)}" aria-label="حذف">${ic('trash')}</button>` : ''}</div>
+  return `<div class="card"><div class="row"><h3 class="grow">🧩 ${esc(c.title || 'مسابقة ألغاز')}</h3><span class="chip n">فرق</span><span class="chip">${esc(fS.format(D(c.date)))}</span>${mg ? `<button class="btn s" data-act="editContest" data-id="${esc(id)}" aria-label="تعديل">${ic('edit')}</button><button class="btn s d" data-act="delContest" data-id="${esc(id)}" aria-label="حذف">${ic('trash')}</button>` : ''}</div>
   <div class="mute" style="margin-top:4px">يقدّمها: <b style="color:var(--ink)">${esc(mname(c.host))}</b></div>
   <div class="teams">${team('A', c.teamA)}${team('B', c.teamB)}</div>
   ${won ? `<div class="win">🏆 فاز ${teamName(won)} — ${POINTS} نقطة لكل عضو</div>` : (mg ? `<div class="row"><span class="mute grow">مين فاز؟</span><button class="btn g s" data-act="win" data-id="${esc(id)}" data-t="A">الفريق الأول</button><button class="btn g s" data-act="win" data-id="${esc(id)}" data-t="B">الفريق الثاني</button></div>` : '<p class="mute">لم تُعلن النتيجة بعد.</p>')}
@@ -370,7 +370,7 @@ function contestCard(id, c) {
 function vContests() {
   const lb = leaderboard(); let rank = 0, prev = null;
   const all = Object.entries(S.contests).filter(([, c]) => c.teamA).sort((a, b) => b[1].date.localeCompare(a[1].date) || (b[1].at || 0) - (a[1].at || 0));
-  return `<div class="row"><h2 class="grow">المسابقات</h2><button class="btn p s" data-act="newContest">${ic('plus')}مسابقة ألغاز</button><button class="btn g s" data-act="newSolo">${ic('plus')}خمّن الشخصية</button></div>
+  return `<div class="row"><h2 class="grow">المسابقات</h2><button class="btn p s" data-act="newContest">${ic('plus')}مسابقة جديدة</button></div>
   ${true ? `<section class="card"><h3>🏆 ترتيب النقاط</h3><p class="mute" style="margin:4px 0 6px">كل عضو في الفريق الفائز ياخذ ${POINTS} نقطة.</p>
   <div class="list lb">${lb.map((x, i) => { if (x.pts !== prev) { rank = i + 1; prev = x.pts; } return `<div class="${x.id === C.me ? 'mine' : ''}"><b class="rk">${x.pts > 0 && rank <= 3 ? ['🥇', '🥈', '🥉'][rank - 1] : rank}</b><div class="av">${esc(initial(x.id))}</div><span class="grow">${esc(mname(x.id))}${x.id === C.me ? ' <span class="mute">(أنت)</span>' : ''}<br><span class="mute">${x.wins} فوز</span></span><b class="pts">${x.pts}</b></div>`; }).join('')}</div></section>` : ''}
   <h2>المسابقات</h2>${all.map(([id, c]) => contestCard(id, c)).join('') || '<div class="empty">لا توجد مسابقات بعد</div>'}`;
@@ -557,7 +557,11 @@ const A = {
       await B.batch(ops);
     }, 'تم الحذف'));
   },
-  newContest() { A.editContest({}); },
+  newContest() {
+    modal(bar('مسابقة جديدة') + `<p style="margin:0 0 12px">وش نوع المسابقة؟</p>
+    <button type="button" class="btn p" style="width:100%;padding:16px;font-size:18px;margin-bottom:10px" data-act="editContest">👥 فرق<br><span style="font-size:13px;font-weight:500;opacity:.85">فريقين، والفريق الفايز كل أعضائه ياخذون النقاط</span></button>
+    <button type="button" class="btn g" style="width:100%;padding:16px;font-size:18px" data-act="editSolo">🙋 فردية<br><span style="font-size:13px;font-weight:500;opacity:.85">كل واحد لحاله، والأعلى نقاط يفوز</span></button>`);
+  },
   suggest(d) {
     S._sug = S._sug || []; const list = pickTopics(4, [...S._sug, ...Object.values(S.meetings).map(m => m && m.speech).filter(Boolean)]); S._sug.push(...list); if (S._sug.length > TOPICS.length - 4) S._sug = [];
     modal(bar('💡 اقتراحات لموضوع الكلمة') + `<p class="mute">اضغط على أي موضوع يعجبك ونحطه لاجتماع ${esc(fS.format(D(d.date)))}.</p>
@@ -601,7 +605,8 @@ const A = {
     if (c && !ds.find(w => w.date === c.date)) ds.unshift({ date: c.date, members: respOf(c.date) });
     if (!ds.length) return toast('يضيف المسابقة مسؤول الأسبوع أو المشرف', 1);
     const sel = c ? c.date : (ds.find(w => w.date >= ns) || ds[0]).date; const tA = new Set(c ? c.teamA : []), tB = new Set(c ? c.teamB : []);
-    modal(bar(c ? 'تعديل مسابقة الألغاز' : 'مسابقة ألغاز جديدة') + `<form data-form="contest" data-id="${esc(d.id || '')}">
+    modal(bar(c ? 'تعديل المسابقة (فرق)' : '👥 مسابقة فرق جديدة') + `<form data-form="contest" data-id="${esc(d.id || '')}">
+  <label for="ct">اسم المسابقة</label><input id="ct" name="title" maxlength="60" value="${esc(c ? c.title || 'مسابقة ألغاز' : 'مسابقة ألغاز')}">
   <label for="cd">الاجتماع</label><select id="cd" name="date">${ds.map(w => `<option value="${w.date}" ${w.date === sel ? 'selected' : ''}>${esc(fG.format(D(w.date)))}</option>`).join('')}</select>
   <label for="ch">مين اللي يقدّم المسابقة؟</label><select id="ch" name="host" required><option value="">اختر</option>${MEM().map(m => `<option value="${esc(m.id)}" ${c && c.host === m.id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select>
   <label>الفرق</label><div class="list">${MEM().filter(m => m.active !== false).map(m => `<div><span class="grow">${esc(m.name)}</span><select name="t_${esc(m.id)}" style="width:150px" aria-label="فريق ${esc(m.name)}"><option value="">لا يشارك</option><option value="A" ${tA.has(m.id) ? 'selected' : ''}>الفريق الأول</option><option value="B" ${tB.has(m.id) ? 'selected' : ''}>الفريق الثاني</option></select></div>`).join('')}</div>
@@ -615,7 +620,7 @@ const A = {
     if (!ds.length) return toast('يضيف المسابقة مسؤول الأسبوع أو المشرف', 1);
     const sel = c ? c.date : (ds.find(w => w.date >= today()) || ds[0]).date; const host = c ? c.host : C.me;
     const parts = new Set(c ? c.parts : MEM().filter(m => m.active !== false && m.id !== host).map(m => m.id));
-    modal(bar(c ? 'تعديل خمّن الشخصية' : '🕵️ خمّن الشخصية (فردية)') + `<form data-form="solo" data-id="${esc(d.id || '')}"><label for="sd2">الاجتماع</label><select id="sd2" name="date">${ds.map(w => `<option value="${w.date}" ${w.date === sel ? 'selected' : ''}>${esc(fG.format(D(w.date)))}</option>`).join('')}</select>
+    modal(bar(c ? 'تعديل المسابقة (فردية)' : '🙋 مسابقة فردية جديدة') + `<form data-form="solo" data-id="${esc(d.id || '')}"><label for="st2">اسم المسابقة</label><input id="st2" name="title" maxlength="60" value="${esc(c ? c.title || 'خمّن الشخصية' : 'خمّن الشخصية')}"><label for="sd2">الاجتماع</label><select id="sd2" name="date">${ds.map(w => `<option value="${w.date}" ${w.date === sel ? 'selected' : ''}>${esc(fG.format(D(w.date)))}</option>`).join('')}</select>
     <label for="sh2">مين يقدّمها؟</label><select id="sh2" name="host">${MEM().map(m => `<option value="${esc(m.id)}" ${m.id === host ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select>
     <label>المتسابقين</label><div class="list">${MEM().filter(m => m.active !== false).map(m => `<div><label class="row grow" style="margin:0;font-weight:500"><input type="checkbox" name="p_${esc(m.id)}" ${parts.has(m.id) ? 'checked' : ''}> ${esc(m.name)}</label></div>`).join('')}</div>
     <p class="mute">في الاجتماع تضغط + لكل تخمين صحيح، وفي الآخر «إعلان الفائز».</p><button class="btn p" style="width:100%;margin-top:10px">${c ? 'حفظ' : 'إضافة المسابقة'}</button></form>`);
@@ -721,14 +726,14 @@ const F = {
   async solo(fd, f) {
     const id = f.dataset.id || rid(); const prev = S.contests[id] || {}; const parts = MEM().filter(m => fd.get('p_' + m.id)).map(m => m.id);
     if (parts.length < 2) return toast('اختر متسابقين اثنين على الأقل', 1);
-    if (await W(() => B.set('contests/' + id, { kind: 'solo', title: 'خمّن الشخصية', date: fd.get('date'), host: fd.get('host'), parts, scores: prev.scores || {}, winners: prev.winners || [], winner: prev.winner || null, teamA: [], teamB: [], by: prev.by || C.me, at: prev.at || Date.now() }), f.dataset.id ? 'تم حفظ التعديل' : 'تمت إضافة المسابقة')) { close(); if (location.hash !== '#contests' && location.hash !== '#meeting') location.hash = 'contests'; }
+    if (await W(() => B.set('contests/' + id, { kind: 'solo', title: String(fd.get('title') || '').trim() || 'خمّن الشخصية', date: fd.get('date'), host: fd.get('host'), parts, scores: prev.scores || {}, winners: prev.winners || [], winner: prev.winner || null, teamA: [], teamB: [], by: prev.by || C.me, at: prev.at || Date.now() }), f.dataset.id ? 'تم حفظ التعديل' : 'تمت إضافة المسابقة')) { close(); if (location.hash !== '#contests' && location.hash !== '#meeting') location.hash = 'contests'; }
   },
   async contest(fd, f) {
     const id = f.dataset.id || rid(); const prev = S.contests[id] || {}; const teamA = [], teamB = [];
     for (const m of MEM()) { const t = fd.get('t_' + m.id); if (t === 'A') teamA.push(m.id); if (t === 'B') teamB.push(m.id); }
     if (!fd.get('host')) return toast('اختر مقدّم المسابقة', 1);
     if (!teamA.length || !teamB.length) return toast('لازم يكون في كل فريق عضو واحد على الأقل', 1);
-    if (await W(() => B.set('contests/' + id, { title: 'مسابقة ألغاز', date: fd.get('date'), host: fd.get('host'), teamA, teamB, winner: prev.winner || null, by: prev.by || C.me, at: prev.at || Date.now() }), f.dataset.id ? 'تم حفظ التعديل' : 'تمت إضافة المسابقة')) { close(); if (location.hash !== '#contests' && location.hash !== '#meeting') location.hash = 'contests'; }
+    if (await W(() => B.set('contests/' + id, { title: String(fd.get('title') || '').trim() || 'مسابقة ألغاز', date: fd.get('date'), host: fd.get('host'), teamA, teamB, winner: prev.winner || null, by: prev.by || C.me, at: prev.at || Date.now() }), f.dataset.id ? 'تم حفظ التعديل' : 'تمت إضافة المسابقة')) { close(); if (location.hash !== '#contests' && location.hash !== '#meeting') location.hash = 'contests'; }
   }
 };
 
