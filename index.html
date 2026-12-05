@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=a2886b58-1dc2-43f7-a9ba-ae306f0d5529
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1730">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="آل سعد">
+<title>آل سعد الأسبوعي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: دافئ، فخم، هادئ — دفتر عائلة أنيق
+   IDEA: بطاقة دعوة أسبوعية مذهّبة على ورق كحلي
+   PICTURE: بطاقة «مسؤول هذا السبت» بنقش هندسي ذهبي
+   COLOUR and TYPE: كحلي #0f1e3d، ذهبي #c9a24a، أبيض؛ Reem Kufi للعناوين و IBM Plex Sans Arabic للنص
+   LAYOUT: عمود واحد للجوال حتى 760px، شريط تنقل سفلي ثابت */
+:root{color-scheme:light dark;
+--bg:light-dark(#faf8f3,#070d1c);--panel:light-dark(#ffffff,#0e172e);--line:light-dark(#ece5d5,#1d2947);
+--ink:light-dark(#14213d,#f2ede1);--mute:light-dark(#6b7286,#9aa3ba);
+--navy:#0b1730;--navy2:#16284d;--gold:#c5a059;--gold2:light-dark(#8f6f2e,#e3c98d);--goldbg:light-dark(#f6eedc,rgba(197,160,89,.12));
+--ok:light-dark(#2f7d5b,#6fd3a3);--bad:light-dark(#b4443a,#ff9b8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:22px;margin:22px 0 10px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;padding-top:max(10px,env(safe-area-inset-top))!important;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:10px max(4vw,14px)}
+.top h1{font-size:20px;color:#fff;flex:1}.top h1 small{display:block;font:500 12px "IBM Plex Sans Arabic";color:#d8c89a}
+.logo{width:38px;height:38px;flex:none}
+.iconbtn{position:relative;background:transparent;border:0;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:inherit}
+.iconbtn:hover{background:rgba(255,255,255,.08)}
+.badge{position:absolute;top:4px;left:4px;background:var(--gold);color:var(--navy);font:700 11px/18px sans-serif;min-width:18px;height:18px;border-radius:9px;padding:0 4px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 24px}
+.tabs{position:fixed;bottom:0;inset-inline:0;z-index:20;background:var(--navy);display:flex;justify-content:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabs a{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#b9c2d8;text-decoration:none;font-size:12px;padding:6px 2px;border-radius:12px;min-height:48px}
+.tabs a.on{color:var(--gold);background:rgba(201,162,74,.1)}
+.hero{position:relative;overflow:hidden;border-radius:22px;background:var(--navy);color:#fff;padding:26px 22px 22px;min-height:220px;box-shadow:0 12px 30px -16px rgba(15,30,61,.6)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1.2'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3C/svg%3E")}
+.hero>*{position:relative}
+.hero .k{color:#d8c89a;font-size:14px}
+.hero .who{font:700 clamp(34px,8vw,48px)/1.1 "Reem Kufi";color:var(--gold);margin:8px 0 6px}
+.hero .when{font-size:15px;color:#e8ebf3}.hero .hij{font-size:13px;color:#aab4cc}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .chip{background:rgba(255,255,255,.08);border:1px solid rgba(201,162,74,.35);color:#fff}
+.count{position:absolute;top:22px;left:22px;text-align:center;border:1px solid rgba(201,162,74,.5);border-radius:16px;padding:8px 12px;min-width:74px}
+.count b{display:block;font:700 28px/1 "Reem Kufi";color:var(--gold)}.count span{font-size:12px;color:#d8c89a}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.grow{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:13px;background:var(--goldbg);color:var(--gold2);border:1px solid transparent;white-space:nowrap}
+.chip.n{background:transparent;border-color:var(--line);color:var(--mute)}
+.chip.me{background:var(--navy);color:var(--gold)}
+.chip.bad{background:transparent;border-color:var(--bad);color:var(--bad)}.chip.ok{background:transparent;border-color:var(--ok);color:var(--ok)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;text-decoration:none}
+.btn.p{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .btn.p{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.p{background:var(--gold);color:var(--navy);border-color:var(--gold)}}
+.btn.g{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.btn.s{min-height:36px;padding:0 12px;font-size:14px}
+.btn.d{color:var(--bad);border-color:var(--bad)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.sched li:hover{background:var(--panel)}
+.sched .d{font:700 22px/1 "Reem Kufi";color:var(--gold2);text-align:center}.sched .d small{display:block;font:500 12px "IBM Plex Sans Arabic";color:var(--mute);margin-top:4px}
+.sched .n{font-weight:600}.sched .h{font-size:12px;color:var(--mute)}
+.sched li.past{opacity:.55}.sched li.next{background:var(--goldbg);border-radius:12px}
+.agenda{list-style:none;padding:0;margin:0}
+.agenda li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.agenda .t{font:600 18px "Reem Kufi";color:var(--gold2);white-space:nowrap}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.kv div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kv span{display:block;font-size:13px;color:var(--mute)}
+.mute{color:var(--mute);font-size:14px}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.seg button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.seg button.on{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.thumb{aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--navy2);border:0;padding:0;cursor:pointer;position:relative}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:28px;background:rgba(0,0,0,.25)}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.list>div{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 15px "Reem Kufi";background:var(--navy);color:var(--gold);flex:none}
+.win{background:linear-gradient(135deg,#c9a24a,#e7cf8f);color:var(--navy);border-radius:14px;padding:10px 14px;font-weight:700}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+textarea{min-height:90px;resize:vertical}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--gold)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,10,25,.6);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:22px}}
+.sheet .bar{display:flex;align-items:center;gap:8px;margin-bottom:6px}.sheet .bar h3{flex:1;font-size:20px}
+.sheet img,.sheet video{width:100%;border-radius:14px;max-height:60vh;object-fit:contain;background:#000}
+#toast{position:fixed;bottom:96px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;z-index:60;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;border:1px solid var(--gold)}
+#toast.on{opacity:1;transform:none}#toast.err{border-color:var(--bad)}
+.center{text-align:center;padding:40px 10px}
+.tabs:empty{display:none}
+a.card{color:inherit}
+.wa{background:#25d366!important;color:#fff!important;border-color:#25d366!important;text-decoration:none}
+.wa-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.wa-big{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:12px;font-weight:700;font-size:16px}
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.team{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.team.won{border-color:var(--gold);background:var(--goldbg)}
+.lb .rk{width:30px;text-align:center;font:700 18px 'Reem Kufi';color:var(--gold2)}
+.lb .pts{font:700 22px 'Reem Kufi';color:var(--gold2);min-width:56px;text-align:end}
+.lb>div.mine{background:var(--goldbg);border-radius:12px;padding-inline:8px}
+.mrow>.grow{flex:1 1 calc(100% - 50px)}
+.mrow>code{margin-inline-start:46px}
+.stars{display:flex;gap:6px;justify-content:center;direction:ltr;margin:10px 0}
+.stars button{background:none;border:0;font-size:38px;line-height:1;cursor:pointer;color:var(--line);padding:4px;min-width:48px;min-height:48px}
+.stars button.on{color:var(--gold)}
+.rate-sum{display:flex;align-items:center;gap:14px}
+.rate-sum b{font:700 36px/1 'Reem Kufi';color:var(--gold2)}
+.st{color:var(--gold);letter-spacing:2px}
+.fab{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:max(16px,calc(50% - 364px));z-index:21;width:60px;height:60px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(15,30,61,.55);cursor:pointer}
+.fab svg.i{width:28px;height:28px}
+label.btn{margin:0;font-size:14px}
+.banner{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:12px 14px;margin:12px 0}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--mute)}
+.demo{font-size:12px;color:var(--mute);margin-top:18px;text-align:center}
+.rot{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rot b{width:28px;text-align:center;color:var(--gold2)}
+code.code{font:700 18px/1 ui-monospace,monospace;letter-spacing:2px;background:var(--goldbg);color:var(--gold2);padding:6px 10px;border-radius:8px;direction:ltr;display:inline-block}
+@media(prefers-reduced-motion:no-preference){.hero{animation:rise .5s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
+@media(max-width:600px){.sched li{grid-template-columns:70px minmax(0,1fr)}.sched li>.acts{grid-column:1/-1}.count{position:static;display:inline-block;margin-bottom:10px}}
+/* ---- أناقة ---- */
+body{-webkit-font-smoothing:antialiased}
+.top{background:linear-gradient(180deg,#0b1730,#12224a);border-bottom:1px solid rgba(197,160,89,.35);box-shadow:0 8px 24px -14px rgba(5,10,25,.7)}
+.top h1{font-weight:600}.top h1 small{color:#cdb98a}
+.tabs{background:rgba(11,23,48,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(197,160,89,.3)}
+.tabs a{color:#8f9ab3;transition:color .2s,background .2s}
+.tabs a.on{color:#e3c98d;background:linear-gradient(180deg,rgba(197,160,89,.18),rgba(197,160,89,.03));box-shadow:inset 0 2px 0 #c5a059}
+.hero{background:radial-gradient(120% 90% at 100% 0%,#1d3466 0%,#0b1730 55%,#070f24 100%);border:1px solid rgba(197,160,89,.32);box-shadow:0 24px 48px -26px rgba(5,10,25,.8)}
+.hero::after{content:"";position:absolute;inset:8px;border:1px solid rgba(197,160,89,.18);border-radius:16px;pointer-events:none}
+.hero .who{background:linear-gradient(180deg,#f3e2b8,#c5a059);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .chip{background:rgba(255,255,255,.06);border-color:rgba(197,160,89,.3)}
+.count{background:rgba(255,255,255,.04);border-color:rgba(197,160,89,.42)}
+.card{background:var(--panel);border-color:var(--line);border-radius:20px;box-shadow:0 1px 2px rgba(20,33,61,.04),0 12px 30px -22px rgba(20,33,61,.28)}
+.kv div{background:var(--panel);border-radius:16px;box-shadow:0 1px 2px rgba(20,33,61,.05)}
+.note{background:var(--bg);border-radius:14px}
+.btn{border-radius:14px;transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:linear-gradient(180deg,#1c2f5a,#0b1730);border-color:#0b1730;color:#fff;box-shadow:0 10px 20px -14px rgba(11,23,48,.9)}
+.btn.g,.fab{background:linear-gradient(180deg,#e2c78c,#c5a059);border-color:#c5a059;color:#0b1730;box-shadow:0 10px 22px -14px rgba(160,120,50,.9)}
+.btn.g:hover,.btn.p:hover{filter:brightness(1.06)}
+.chip{font-weight:500}.chip.me{background:#0b1730;color:#e3c98d}
+.win{background:linear-gradient(135deg,#c5a059,#eedcae 55%,#c5a059);box-shadow:0 10px 24px -16px rgba(160,120,50,.9)}
+.seg button{transition:background .2s,color .2s}.seg button.on{background:#0b1730;color:#e3c98d;border-color:#0b1730}
+.sched li{border-color:var(--line)}.sched li.next{background:var(--goldbg);box-shadow:inset -3px 0 0 #c5a059}
+.banner{border-color:rgba(197,160,89,.55);border-radius:18px}
+.av{background:linear-gradient(180deg,#1c2f5a,#0b1730);color:#e3c98d;box-shadow:0 0 0 2px rgba(197,160,89,.35)}
+h2{font-weight:600}
+input,select,textarea{background:var(--panel);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:#c5a059;box-shadow:0 0 0 4px rgba(197,160,89,.16);outline:none}
+.sheet{box-shadow:0 -24px 60px -24px rgba(5,10,25,.55)}
+.modal{background:rgba(5,10,25,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#toast{background:#0b1730;border-color:#c5a059;box-shadow:0 16px 34px -16px rgba(5,10,25,.8)}
+.badge{background:#c5a059;color:#0b1730}
+.empty{border-color:var(--line);background:var(--panel)}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c9a24a"/><g fill="#0f1e3d"><rect x="11" y="11" width="18" height="18" rx="2"/><rect x="11" y="11" width="18" height="18" rx="2" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="4.5" fill="#c9a24a"/></svg>
+  <h1>آل سعد الأسبوعي<small>اجتماع العائلة كل سبت</small></h1>
+  <a class="iconbtn" href="#alerts" aria-label="الإشعارات" id="bell" style="display:none"></a>
+</header>
+<main id="app"><div class="center mute">جارٍ التحميل…</div></main>
+<div id="fab"></div><nav class="tabs" id="tabs"></nav>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="toast" role="status"></div>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
+
