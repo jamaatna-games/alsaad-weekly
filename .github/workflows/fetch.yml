@@ -1,0 +1,30 @@
+name: نسخ موقع آل سعد من Netlify
+on:
+  push:
+    paths: ['.github/workflows/fetch.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: تنزيل ملفات الموقع
+        run: |
+          B=https://alsaad-weekly.netlify.app
+          for f in app.js config.js sw.js manifest.webmanifest icon-180.png icon-192.png icon-512.png icon-512-maskable.png; do
+            curl -fsSL "$B/$f" -o "$f"
+          done
+          curl -fsSL "$B/" -o index.html
+          sed -i -E 's#<script[^>]*\.netlify/scripts/hud[^>]*></script>##g' index.html
+          touch .nojekyll
+          grep -c "netlify/scripts" index.html || true
+          ls -la
+      - name: حفظ الملفات
+        run: |
+          git config user.name "jamaatna-games"
+          git config user.email "jamaatna-games@users.noreply.github.com"
+          git add -A
+          git commit -m "نسخ موقع آل سعد بدون علامة Netlify" || echo "ما فيه تغيير"
+          git push
