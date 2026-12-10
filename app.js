@@ -345,10 +345,27 @@ const teamName = t => t === 'A' ? 'الفريق الأول' : 'الفريق ال
 function leaderboard() {
   const p = {}; for (const m of MEM()) p[m.id] = { pts: 0, wins: 0 };
   for (const c of Object.values(S.contests)) if (c.winner === 'A' || c.winner === 'B') for (const id of (c.winner === 'A' ? c.teamA : c.teamB) || []) if (p[id]) { p[id].pts += POINTS; p[id].wins++; }
-  for (const c of Object.values(S.contests)) if (c.kind === 'solo' && c.winner === 'S') for (const id of c.winners || []) if (p[id]) { p[id].pts += POINTS; p[id].wins++; }
+  for (const c of Object.values(S.contests)) if (c.kind === 'solo' && c.winner === 'S') {
+    if (c.mode === 'places') (c.order || []).forEach((id, i) => { if (id && p[id]) { p[id].pts += Number((c.places || [])[i]) || 0; if (i === 0) p[id].wins++; } });
+    else for (const id of c.winners || []) if (p[id]) { p[id].pts += POINTS; p[id].wins++; }
+  }
   return MEM().map((m, i) => ({ id: m.id, i, ...p[m.id] })).sort((a, b) => b.pts - a.pts || a.i - b.i);
 }
+const ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'];
+const placeName = i => 'المركز ' + (ORD[i] || (i + 1));
+const placeIc = i => ['🥇', '🥈', '🥉'][i] || '🏅';
+const parsePlaces = v => String(v || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).split(/[,،\s]+/).map(Number).filter(n => n > 0).slice(0, 20);
+function placesCard(id, c) {
+  const mg = canManageContest(c), parts = c.parts || [], pl = c.places || [], ord = c.order || [], done = c.winner === 'S';
+  return `<div class="card"><div class="row"><h3 class="grow">🏅 ${esc(c.title || 'مسابقة فردية')}</h3><span class="chip n">فردية · مراكز</span><span class="chip">${esc(fS.format(D(c.date)))}</span>${mg ? `<button class="btn s" data-act="editSolo" data-id="${esc(id)}" aria-label="تعديل">${ic('edit')}</button><button class="btn s d" data-act="delContest" data-id="${esc(id)}" aria-label="حذف">${ic('trash')}</button>` : ''}</div>
+  <div class="mute" style="margin-top:4px">يقدّمها: <b style="color:var(--ink)">${esc(mname(c.host))}</b> · ${pl.map((n, i) => placeName(i).replace('المركز ', '') + ' ' + n).join(' · ')} نقطة</div>
+  ${done && ord[0] ? `<div class="win" style="margin:10px 0">🏆 الأول: ${esc(mname(ord[0]))} — ${pl[0] || 0} نقطة</div>` : ''}
+  <div class="list" style="margin-top:8px">${pl.map((n, i) => `<div><b style="min-width:26px">${placeIc(i)}</b><span class="grow">${placeName(i)} <span class="mute">(${n} نقطة)</span></span>${mg && !done ? `<select data-rank="${esc(id)}" data-i="${i}" style="max-width:48%;margin:0"><option value="">— اختر —</option>${parts.map(p => `<option value="${esc(p)}" ${ord[i] === p ? 'selected' : ''}>${esc(mname(p))}</option>`).join('')}</select>` : `<b>${ord[i] ? esc(mname(ord[i])) : '—'}</b>`}</div>`).join('')}</div>
+  ${mg && !done ? `<button type="button" class="btn p" style="width:100%;margin-top:8px" data-act="placesWin" data-id="${esc(id)}">🏆 اعتمد النتيجة</button>` : ''}
+  ${mg && done ? `<button class="btn s" style="margin-top:8px" data-act="soloUndo" data-id="${esc(id)}">تراجع عن النتيجة</button>` : ''}</div>`;
+}
 function soloCard(id, c) {
+  if (c.mode === 'places') return placesCard(id, c);
   const mg = canManageContest(c); const parts = c.parts || []; const sc = c.scores || {}; const done = c.winner === 'S';
   const ranked = [...parts].sort((a, b) => (Number(sc[b]) || 0) - (Number(sc[a]) || 0));
   return `<div class="card"><div class="row"><h3 class="grow">🙋 ${esc(c.title || 'خمّن الشخصية')}</h3><span class="chip n">فردية</span><span class="chip">${esc(fS.format(D(c.date)))}</span>${mg ? `<button class="btn s" data-act="editSolo" data-id="${esc(id)}" aria-label="تعديل">${ic('edit')}</button><button class="btn s d" data-act="delContest" data-id="${esc(id)}" aria-label="حذف">${ic('trash')}</button>` : ''}</div>
@@ -560,7 +577,8 @@ const A = {
   newContest() {
     modal(bar('مسابقة جديدة') + `<p style="margin:0 0 12px">وش نوع المسابقة؟</p>
     <button type="button" class="btn p" style="width:100%;padding:16px;font-size:18px;margin-bottom:10px" data-act="editContest">👥 فرق<br><span style="font-size:13px;font-weight:500;opacity:.85">فريقين، والفريق الفايز كل أعضائه ياخذون النقاط</span></button>
-    <button type="button" class="btn g" style="width:100%;padding:16px;font-size:18px" data-act="editSolo">🙋 فردية<br><span style="font-size:13px;font-weight:500;opacity:.85">كل واحد لحاله، والأعلى نقاط يفوز</span></button>`);
+    <button type="button" class="btn g" style="width:100%;padding:16px;font-size:18px;margin-bottom:10px" data-act="editSolo" data-mode="places">🏅 فردية بالمراكز<br><span style="font-size:13px;font-weight:500;opacity:.85">كل واحد لحاله، ولكل مركز نقاطه (الأول، الثاني، الثالث...)</span></button>
+    <button type="button" class="btn g" style="width:100%;padding:16px;font-size:18px" data-act="editSolo">🙋 فردية بالتخمين<br><span style="font-size:13px;font-weight:500;opacity:.85">كل واحد لحاله، والأعلى نقاط يفوز</span></button>`);
   },
   suggest(d) {
     S._sug = S._sug || []; const list = pickTopics(4, [...S._sug, ...Object.values(S.meetings).map(m => m && m.speech).filter(Boolean)]); S._sug.push(...list); if (S._sug.length > TOPICS.length - 4) S._sug = [];
@@ -620,13 +638,15 @@ const A = {
     if (!ds.length) return toast('يضيف المسابقة مسؤول الأسبوع أو المشرف', 1);
     const sel = c ? c.date : (ds.find(w => w.date >= today()) || ds[0]).date; const host = c ? c.host : C.me;
     const parts = new Set(c ? c.parts : MEM().filter(m => m.active !== false && m.id !== host).map(m => m.id));
-    modal(bar(c ? 'تعديل المسابقة (فردية)' : '🙋 مسابقة فردية جديدة') + `<form data-form="solo" data-id="${esc(d.id || '')}"><label for="st2">اسم المسابقة</label><input id="st2" name="title" maxlength="60" value="${esc(c ? c.title || 'خمّن الشخصية' : 'خمّن الشخصية')}"><label for="sd2">الاجتماع</label><select id="sd2" name="date">${ds.map(w => `<option value="${w.date}" ${w.date === sel ? 'selected' : ''}>${esc(fG.format(D(w.date)))}</option>`).join('')}</select>
+    const pm = c ? c.mode === 'places' : d.mode === 'places';
+    modal(bar(c ? 'تعديل المسابقة (فردية)' : pm ? '🏅 مسابقة فردية بالمراكز' : '🙋 مسابقة فردية جديدة') + `<form data-form="solo" data-id="${esc(d.id || '')}"><label for="st2">اسم المسابقة</label><input id="st2" name="title" maxlength="60" value="${esc(c ? c.title || 'خمّن الشخصية' : pm ? 'مسابقة فردية' : 'خمّن الشخصية')}"><label for="sd2">الاجتماع</label><select id="sd2" name="date">${ds.map(w => `<option value="${w.date}" ${w.date === sel ? 'selected' : ''}>${esc(fG.format(D(w.date)))}</option>`).join('')}</select>
     <label for="sh2">مين يقدّمها؟</label><select id="sh2" name="host">${MEM().map(m => `<option value="${esc(m.id)}" ${m.id === host ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select>
     <label>المتسابقين</label><div class="list">${MEM().filter(m => m.active !== false).map(m => `<div><label class="row grow" style="margin:0;font-weight:500"><input type="checkbox" name="p_${esc(m.id)}" ${parts.has(m.id) ? 'checked' : ''}> ${esc(m.name)}</label></div>`).join('')}</div>
-    <p class="mute">في الاجتماع تضغط + لكل تخمين صحيح، وفي الآخر «إعلان الفائز».</p><button class="btn p" style="width:100%;margin-top:10px">${c ? 'حفظ' : 'إضافة المسابقة'}</button></form>`);
+    ${pm ? `<input type="hidden" name="mode" value="places"><label for="spl">نقاط المراكز بالترتيب (الأول، الثاني، الثالث...)</label><input id="spl" name="places" inputmode="numeric" value="${esc((c && c.places ? c.places : [100, 70, 50]).join('، '))}" placeholder="مثال: 100، 70، 50"><p class="mute">اكتب نقاط كل مركز وافصل بينها بفاصلة. تقدر تزيد أو تنقص المراكز وتغيّر النقاط متى ما بغيت.</p><p class="mute">في الاجتماع تختار مين أخذ كل مركز، وبعدين «اعتمد النتيجة».</p>` : `<p class="mute">في الاجتماع تضغط + لكل تخمين صحيح، وفي الآخر «إعلان الفائز».</p>`}<button class="btn p" style="width:100%;margin-top:10px">${c ? 'حفظ' : 'إضافة المسابقة'}</button></form>`);
   },
   async soloStep(d) { const c = S.contests[d.id]; if (!c) return; const sc = { ...(c.scores || {}) }; sc[d.m] = Math.max(0, (Number(sc[d.m]) || 0) + Number(d.n)); await W(() => B.set('contests/' + d.id, { ...c, scores: sc })); },
   async soloWin(d) { const c = S.contests[d.id]; if (!c) return; const sc = c.scores || {}; const max = Math.max(0, ...(c.parts || []).map(p => Number(sc[p]) || 0)); if (!max) return toast('سجّل النقاط أول', 1); const winners = (c.parts || []).filter(p => (Number(sc[p]) || 0) === max); await W(() => B.set('contests/' + d.id, { ...c, winners, winner: 'S' }), '🏆 فاز ' + winners.map(mname).join(' و')); },
+  async placesWin(d) { const c = S.contests[d.id]; if (!c) return; const ord = (c.order || []); if (!ord[0]) return toast('اختر صاحب المركز الأول أول', 1); const ids = ord.filter(Boolean); if (new Set(ids).size !== ids.length) return toast('فيه شخص مكرر في أكثر من مركز', 1); await W(() => B.set('contests/' + d.id, { ...c, winners: [ord[0]], winner: 'S' }), '🏆 الأول ' + mname(ord[0])); },
   async soloUndo(d) { const c = S.contests[d.id]; if (c) await W(() => B.set('contests/' + d.id, { ...c, winners: [], winner: null }), 'تم التراجع عن النتيجة'); },
   async win(d) {
     const c = S.contests[d.id]; if (!c) return;
@@ -726,7 +746,10 @@ const F = {
   async solo(fd, f) {
     const id = f.dataset.id || rid(); const prev = S.contests[id] || {}; const parts = MEM().filter(m => fd.get('p_' + m.id)).map(m => m.id);
     if (parts.length < 2) return toast('اختر متسابقين اثنين على الأقل', 1);
-    if (await W(() => B.set('contests/' + id, { kind: 'solo', title: String(fd.get('title') || '').trim() || 'خمّن الشخصية', date: fd.get('date'), host: fd.get('host'), parts, scores: prev.scores || {}, winners: prev.winners || [], winner: prev.winner || null, teamA: [], teamB: [], by: prev.by || C.me, at: prev.at || Date.now() }), f.dataset.id ? 'تم حفظ التعديل' : 'تمت إضافة المسابقة')) { close(); if (location.hash !== '#contests' && location.hash !== '#meeting') location.hash = 'contests'; }
+    const pm = fd.get('mode') === 'places', places = pm ? parsePlaces(fd.get('places')) : null;
+    if (pm && !places.length) return toast('اكتب نقاط المراكز، مثل: 100، 70، 50', 1);
+    const extra = pm ? { mode: 'places', places, order: (prev.order || []).slice(0, places.length).map(x => parts.includes(x) ? x : '') } : {};
+    if (await W(() => B.set('contests/' + id, { kind: 'solo', title: String(fd.get('title') || '').trim() || (pm ? 'مسابقة فردية' : 'خمّن الشخصية'), date: fd.get('date'), host: fd.get('host'), parts, scores: prev.scores || {}, winners: prev.winners || [], winner: prev.winner || null, teamA: [], teamB: [], by: prev.by || C.me, at: prev.at || Date.now(), ...extra }), f.dataset.id ? 'تم حفظ التعديل' : 'تمت إضافة المسابقة')) { close(); if (location.hash !== '#contests' && location.hash !== '#meeting') location.hash = 'contests'; }
   },
   async contest(fd, f) {
     const id = f.dataset.id || rid(); const prev = S.contests[id] || {}; const teamA = [], teamB = [];
@@ -739,8 +762,9 @@ const F = {
 
 document.addEventListener('click', e => { const t = e.target.closest('[data-act]'); if (!t) return; const fn = A[t.dataset.act]; if (fn) { e.preventDefault(); e.stopPropagation(); fn(t.dataset, t); } });
 document.addEventListener('submit', e => { const f = e.target; const fn = F[f.dataset.form]; if (!fn) return; e.preventDefault(); fn(new FormData(f), f); });
-document.addEventListener('change', e => {
-  const t = e.target; if (!t.matches || !t.matches('input[data-pick]')) return; const fs = [...t.files]; t.value = ''; if (!fs.length) return;
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.matches && t.matches('select[data-rank]')) { const c = S.contests[t.dataset.rank]; if (!c) return; const ord = (c.places || []).map((_, i) => (c.order || [])[i] || ''); ord[+t.dataset.i] = t.value; await W(() => B.set('contests/' + t.dataset.rank, { ...c, order: ord })); return; } if (!t.matches || !t.matches('input[data-pick]')) return; const fs = [...t.files]; t.value = ''; if (!fs.length) return;
   S.pending = fs; S.pending.forEach(f => { try { f._u = URL.createObjectURL(f); } catch (x) { } }); A.upload({ keep: 1 });
 });
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') close(); });
